@@ -2,266 +2,187 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Happy New Year 2026 - Celebration</title>
-  
-  <!-- Fonts -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Happy New Year 2027</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Parisienne&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Parisienne&display=swap" rel="stylesheet">
   
   <style>
-    /* --- Reset & Base --- */
-    * {
-      box-sizing: border-box;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
-    }
-
+    /* --- Base Styles --- */
     body {
       margin: 0;
-      padding: 0;
-      background: radial-gradient(circle at center bottom, #1a0b2e 0%, #000000 100%);
+      background: #050505; /* Deep black-grey for contrast */
       overflow: hidden;
+      cursor: crosshair;
       font-family: 'Cinzel', serif;
-      color: white;
-      height: 100vh;
-      width: 100vw;
     }
 
-    /* --- Canvas Layer --- */
+    /* Starry Background */
+    body::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background-image: 
+        radial-gradient(white, rgba(255,255,255,.1) 1px, transparent 1.5px),
+        radial-gradient(white, rgba(255,255,255,.1) 1px, transparent 1.5px);
+      background-size: 500px 500px, 300px 300px;
+      background-position: 0 0, 100px 150px;
+      opacity: 0.5;
+      z-index: -1;
+    }
+
+  
     canvas {
       display: block;
       position: absolute;
-      top: 0;
-      left: 0;
+      top: 0; left: 0;
       z-index: 1;
     }
 
-    /* --- UI Container --- */
-    #ui-layer {
+    /* --- Typography & UI --- */
+    #ui-container {
       position: absolute;
       top: 0; left: 0; width: 100%; height: 100%;
-      z-index: 10;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      pointer-events: none; /* Let clicks pass through to canvas */
-      text-align: center;
+      z-index: 10;
+      pointer-events: none; /* Allows clicking through text */
     }
 
-    /* --- Typography --- */
-    .title-wrapper {
-      position: relative;
-      z-index: 2;
-      /* Subtle floating animation */
-      animation: floatText 6s ease-in-out infinite;
-    }
-
-    /* Script "Happy New Year" */
+    /* "Happy New Year" - Elegant Script */
     .script-text {
       font-family: 'Parisienne', cursive;
-      font-size: clamp(3rem, 8vw, 6rem);
       color: #fff;
+      font-size: clamp(2.5rem, 6vw, 5rem); /* Responsive sizing */
+      line-height: 1.2;
+      text-shadow: 0 0 10px rgba(255,255,255,0.8), 0 0 20px rgba(255,0,222,0.4);
       opacity: 0;
-      transform: translateY(20px);
-      animation: fadeInUp 1.5s ease forwards, floatText 6s ease-in-out infinite;
-      text-shadow: 0 0 20px rgba(255, 255, 255, 0.6), 0 0 40px rgba(255, 0, 200, 0.3);
-      margin: 0;
-      line-height: 1.1;
+      transform: translateY(30px);
+      animation: fadeInUp 1.5s ease forwards;
     }
 
-    /* Bold "2026" */
+    /* "2027" - Bold Gold Serif */
     .year-text {
       font-family: 'Cinzel', serif;
-      font-weight: 900;
-      font-size: clamp(5rem, 18vw, 14rem);
-      line-height: 0.9;
-      margin-top: -10px;
+      font-weight: 700;
+      font-size: clamp(4rem, 12vw, 9rem); /* Perfect middle size */
+      line-height: 1;
+      margin-top: 10px;
       
-      /* Metallic Gold Gradient */
-      background: linear-gradient(
-        to bottom, 
-        #fff 0%, 
-        #d4af37 20%, 
-        #f2eecb 40%, 
-        #aa8c2c 60%, 
-        #d4af37 80%, 
-        #fff 100%
-      );
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
+      /* Golden Gradient Text */
+      background: linear-gradient(to bottom, #cfc09f 22%, #634f2c 24%, #cfc09f 26%, #cfc09f 27%, #ffecb3 40%, #3a2c0f 78%); 
+      -webkit-background-clip: text; 
+      -webkit-text-fill-color: transparent; 
       
-      /* 3D Depth */
-      filter: drop-shadow(0 10px 0 rgba(0,0,0,0.5)) 
-              drop-shadow(0 0 30px rgba(212, 175, 55, 0.4));
-
+      /* Golden Glow */
+      filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.5));
+      
       opacity: 0;
-      transform: scale(0.9);
-      animation: popInYear 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-      animation-delay: 0.5s;
+      transform: scale(0.8);
+      animation: popIn 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+      animation-delay: 1s; /* Waits for script text */
     }
 
-    /* --- Animations --- */
     @keyframes fadeInUp {
       to { opacity: 1; transform: translateY(0); }
     }
 
-    @keyframes popInYear {
+    @keyframes popIn {
       to { opacity: 1; transform: scale(1); }
     }
 
-    @keyframes floatText {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-15px); }
-    }
-
-    /* --- Start Overlay --- */
+    /* Start Overlay */
     #start-screen {
       position: fixed;
       top: 0; left: 0; width: 100%; height: 100%;
-      background: rgba(0, 0, 0, 0.6);
-      backdrop-filter: blur(12px);
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(10px);
       z-index: 100;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
       cursor: pointer;
-      transition: opacity 0.8s ease, visibility 0.8s;
+      transition: opacity 0.6s ease;
     }
 
-    #start-screen.hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
+    #start-screen h1 {
+        color: white;
+        font-weight: 400;
+        margin-bottom: 20px;
+        text-shadow: 0 0 10px white;
     }
 
     .start-btn {
-      padding: 20px 50px;
-      border: 1px solid rgba(255, 215, 0, 0.6);
-      border-radius: 60px;
-      color: #fff;
-      font-family: 'Cinzel', serif;
+      padding: 15px 40px;
+      border: 1px solid rgba(255, 215, 0, 0.5);
+      border-radius: 50px;
+      color: #ffd700;
       font-size: 1.2rem;
-      letter-spacing: 4px;
-      background: rgba(255, 215, 0, 0.1);
-      backdrop-filter: blur(5px);
-      box-shadow: 0 0 30px rgba(255, 215, 0, 0.2);
-      transition: all 0.3s ease;
-      position: relative;
-      overflow: hidden;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      background: rgba(255, 215, 0, 0.05);
+      box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+      animation: pulseGold 2s infinite;
     }
 
-    .start-btn:hover {
-      background: rgba(255, 215, 0, 0.3);
-      box-shadow: 0 0 50px rgba(255, 215, 0, 0.6);
-      transform: scale(1.05);
-      letter-spacing: 6px;
+    @keyframes pulseGold {
+      0% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.4); }
+      70% { box-shadow: 0 0 0 15px rgba(255, 215, 0, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0); }
     }
 
-    .start-hint {
-      margin-top: 20px;
-      color: rgba(255,255,255,0.6);
-      font-size: 0.9rem;
-      letter-spacing: 1px;
-      font-family: sans-serif;
+    .hidden {
+      opacity: 0;
+      pointer-events: none;
     }
 
-    /* --- Mute Control --- */
+    /* Controls */
     #mute-btn {
       position: absolute;
-      bottom: 30px;
-      right: 30px;
+      bottom: 25px;
+      right: 25px;
       z-index: 20;
       background: rgba(255, 255, 255, 0.1);
-      backdrop-filter: blur(5px);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      color: rgba(255,255,255,0.7);
-      padding: 10px 20px;
-      border-radius: 30px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #aaa;
+      padding: 8px 15px;
+      border-radius: 20px;
       cursor: pointer;
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      transition: all 0.3s;
+      font-size: 0.8rem;
+      transition: color 0.3s;
       pointer-events: auto;
     }
-
-    #mute-btn:hover {
-      background: rgba(255, 255, 255, 0.25);
-      color: #fff;
-    }
-
-    /* Vignette Overlay */
-    .vignette {
-      position: absolute;
-      top: 0; left: 0; width: 100%; height: 100%;
-      background: radial-gradient(circle, transparent 50%, rgba(0,0,0,0.6) 100%);
-      pointer-events: none;
-      z-index: 5;
-    }
-
+    #mute-btn:hover { color: #fff; background: rgba(255,255,255,0.2); }
   </style>
 </head>
 <body>
 
-  <!-- Cinematic Vignette -->
-  <div class="vignette"></div>
-
-  <!-- Start Screen -->
+  <!-- Start Overlay -->
   <div id="start-screen">
-    <div class="start-btn">CELEBRATE 2026</div>
-    <div class="start-hint">Tap anywhere to begin</div>
+    <h1>Ready for 2027?</h1>
+    <div class="start-btn">Tap to Celebrate</div>
   </div>
 
-  <!-- Main UI -->
-  <div id="ui-layer">
-    <div class="title-wrapper">
-      <h1 class="script-text">Happy New Year</h1>
-      <h2 class="year-text">2026</h2>
-    </div>
+  <!-- Main Text UI -->
+  <div id="ui-container">
+    <div class="script-text">Happy New Year</div>
+    <div class="year-text">2027</div>
   </div>
 
   <!-- Canvas -->
   <canvas id="canvas"></canvas>
 
-  <!-- Controls -->
+  <!-- Mute Toggle -->
   <button id="mute-btn">SOUND: ON</button>
 
   <script>
-    /**
-     * CONFIGURATION & UTILITIES
-     */
-    const CONFIG = {
-      starCount: 150,
-      autoLaunchRate: 50, // Lower is more frequent
-      gravity: 0.04,
-      friction: 0.96,
-      particleCount: 80
-    };
-
-    const canvas = document.getElementById('canvas');
-    const ctx = canvas.getContext('2d', { alpha: false }); // Optimize for non-transparent background
-    let width, height;
-
-    // Random Range Helper
-    const random = (min, max) => Math.random() * (max - min) + min;
-
-    // Resize Handler
-    function resize() {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-    }
-    window.addEventListener('resize', resize);
-    resize();
-
-    /**
-     * AUDIO ENGINE (Web Audio API)
-     * Synthesized sounds to avoid external assets.
-     */
+    // ==========================================
+    // 1. ADVANCED AUDIO ENGINE (Web Audio API)
+    // ==========================================
     const AudioEngine = {
       ctx: null,
       isMuted: false,
@@ -277,10 +198,11 @@
         }
       },
 
-      // High pitched launch whistle
+      // Whistle Sound (Going up)
       playLaunch() {
         if (this.isMuted || !this.ctx) return;
         const t = this.ctx.currentTime;
+        
         const osc = this.ctx.createOscillator();
         const gain = this.ctx.createGain();
         
@@ -288,49 +210,52 @@
         gain.connect(this.ctx.destination);
 
         osc.type = 'sine';
-        osc.frequency.setValueAtTime(200, t);
-        osc.frequency.exponentialRampToValueAtTime(800, t + 0.3);
-        
-        gain.gain.setValueAtTime(0.03, t);
-        gain.gain.linearRampToValueAtTime(0, t + 0.3);
+        osc.frequency.setValueAtTime(300, t);
+        osc.frequency.exponentialRampToValueAtTime(1000, t + 0.5);
+
+        gain.gain.setValueAtTime(0.05, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.5);
 
         osc.start(t);
-        osc.stop(t + 0.3);
+        osc.stop(t + 0.5);
       },
 
-      // Explosion with noise burst and low thud
+      // Explosion Sound (Thud + Crackle)
       playBang() {
         if (this.isMuted || !this.ctx) return;
         const t = this.ctx.currentTime;
-
-        // 1. Low "Thud"
+        
+        // 1. The "Thump" (Low Frequency)
         const osc = this.ctx.createOscillator();
         const oscGain = this.ctx.createGain();
-        osc.type = 'triangle';
         osc.connect(oscGain);
         oscGain.connect(this.ctx.destination);
-        
-        osc.frequency.setValueAtTime(100, t);
-        osc.frequency.exponentialRampToValueAtTime(0.01, t + 0.4);
+
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(150, t);
+        osc.frequency.exponentialRampToValueAtTime(0.01, t + 0.5);
+
         oscGain.gain.setValueAtTime(0.2, t);
         oscGain.gain.exponentialRampToValueAtTime(0.001, t + 0.4);
-        
-        osc.start(t);
-        osc.stop(t + 0.4);
 
-        // 2. Noise "Crackle"
-        const bufferSize = this.ctx.sampleRate * 0.5;
+        osc.start(t);
+        osc.stop(t + 0.5);
+
+        // 2. The "Crackle" (Noise)
+        const bufferSize = this.ctx.sampleRate * 0.5; // 0.5 seconds
         const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
         const data = buffer.getChannelData(0);
         for (let i = 0; i < bufferSize; i++) {
-          data[i] = (Math.random() * 2 - 1) * Math.exp(-3 * i / bufferSize); // Decay envelope on noise generation
+          data[i] = Math.random() * 2 - 1;
         }
 
         const noise = this.ctx.createBufferSource();
         noise.buffer = buffer;
+        
         const noiseFilter = this.ctx.createBiquadFilter();
         noiseFilter.type = 'lowpass';
-        noiseFilter.frequency.value = 1000;
+        noiseFilter.frequency.value = 800;
+
         const noiseGain = this.ctx.createGain();
         
         noise.connect(noiseFilter);
@@ -338,41 +263,35 @@
         noiseGain.connect(this.ctx.destination);
 
         noiseGain.gain.setValueAtTime(0.1, t);
+        noiseGain.gain.exponentialRampToValueAtTime(0.001, t + 0.3);
+
         noise.start(t);
       }
     };
 
-    /**
-     * VISUAL CLASSES
-     */
+    // ==========================================
+    // 2. FIREWORKS PHYSICS ENGINE
+    // ==========================================
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    
+    let width, height;
+    let fireworks = [];
+    let particles = [];
 
-    // 1. Background Stars
-    class Star {
-      constructor() {
-        this.reset();
-        this.y = random(0, height); // Initial random placement
-      }
+    // Utility
+    const random = (min, max) => Math.random() * (max - min) + min;
+    const colors = [
+      '#ff0044', '#00ffcc', '#ffdd00', '#ff00ff', '#0099ff', '#ffffff'
+    ];
 
-      reset() {
-        this.x = random(0, width);
-        this.y = random(0, height);
-        this.size = random(0.5, 2);
-        this.baseAlpha = random(0.3, 0.8);
-        this.twinkleSpeed = random(0.02, 0.05);
-        this.alphaOffset = random(0, Math.PI * 2);
-      }
-
-      draw() {
-        // Twinkle effect using sine wave
-        const alpha = this.baseAlpha + Math.sin(Date.now() * 0.002 + this.alphaOffset) * 0.2;
-        ctx.fillStyle = `rgba(255, 255, 255, ${Math.max(0, alpha)})`;
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-        ctx.fill();
-      }
+    function resize() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
     }
+    window.addEventListener('resize', resize);
+    resize();
 
-    // 2. Firework Rocket
     class Firework {
       constructor(sx, sy, tx, ty) {
         this.x = sx;
@@ -381,22 +300,20 @@
         this.sy = sy;
         this.tx = tx;
         this.ty = ty;
-        
-        this.distanceToTarget = Math.hypot(tx - sx, ty - sy);
+        this.distanceToTarget = Math.sqrt(Math.pow(tx - sx, 2) + Math.pow(ty - sy, 2));
         this.distanceTraveled = 0;
-        
-        // Trail coordinates
         this.coordinates = [];
-        this.coordinateCount = 4;
+        this.coordinateCount = 3;
+        
         while(this.coordinateCount--) {
           this.coordinates.push([this.x, this.y]);
         }
         
         this.angle = Math.atan2(ty - sy, tx - sx);
-        this.speed = 1.5;
-        this.acceleration = 1.04;
+        this.speed = 2;
+        this.acceleration = 1.05;
         this.brightness = random(50, 70);
-        this.hue = random(30, 50); // Gold/Orange trail
+        this.targetRadius = 1;
         
         AudioEngine.playLaunch();
       }
@@ -405,16 +322,19 @@
         this.coordinates.pop();
         this.coordinates.unshift([this.x, this.y]);
 
+        if (this.targetRadius < 8) this.targetRadius += 0.3;
+        else this.targetRadius = 1;
+
         this.speed *= this.acceleration;
         
         const vx = Math.cos(this.angle) * this.speed;
         const vy = Math.sin(this.angle) * this.speed;
         
-        this.distanceTraveled = Math.hypot(this.x - this.sx, this.y - this.sy);
+        this.distanceTraveled = Math.sqrt(Math.pow(this.sx - this.x, 2) + Math.pow(this.sy - this.y, 2));
 
         if (this.distanceTraveled >= this.distanceToTarget) {
-          // Reached Target
-          createExplosion(this.tx, this.ty, this.hue);
+          // Reached target -> Explode
+          createParticles(this.tx, this.ty);
           fireworks.splice(index, 1);
         } else {
           this.x += vx;
@@ -426,18 +346,15 @@
         ctx.beginPath();
         ctx.moveTo(this.coordinates[this.coordinates.length - 1][0], this.coordinates[this.coordinates.length - 1][1]);
         ctx.lineTo(this.x, this.y);
-        ctx.strokeStyle = `hsla(${this.hue}, 100%, ${this.brightness}%, 1)`;
-        ctx.lineWidth = 2;
+        ctx.strokeStyle = 'hsl(' + random(30, 50) + ', 100%, ' + this.brightness + '%)'; // Gold-ish trail
         ctx.stroke();
       }
     }
 
-    // 3. Explosion Particle
     class Particle {
       constructor(x, y, hue) {
         this.x = x;
         this.y = y;
-        this.hue = hue;
         this.coordinates = [];
         this.coordinateCount = 5;
         while(this.coordinateCount--) {
@@ -445,16 +362,14 @@
         }
         
         this.angle = random(0, Math.PI * 2);
-        this.speed = random(1, 10);
-        this.friction = CONFIG.friction;
-        this.gravity = CONFIG.gravity;
+        this.speed = random(1, 12); // Faster initial burst
+        this.friction = 0.95; // Air resistance
+        this.gravity = 1;     // Gravity pull
         
-        this.brightness = random(50, 90);
+        this.hue = random(hue - 20, hue + 20);
+        this.brightness = random(50, 80);
         this.alpha = 1;
-        this.decay = random(0.01, 0.025);
-        
-        // Flicker effect chance
-        this.flicker = Math.random() < 0.3; 
+        this.decay = random(0.015, 0.03); // How fast it fades
       }
 
       update(index) {
@@ -463,13 +378,8 @@
         
         this.speed *= this.friction;
         this.x += Math.cos(this.angle) * this.speed;
-        this.y += Math.sin(this.angle) * this.speed + this.gravity;
-        
+        this.y += Math.sin(this.angle) * this.speed + this.gravity; // Apply Gravity
         this.alpha -= this.decay;
-
-        if (this.flicker) {
-          this.brightness = random(50, 100);
-        }
 
         if (this.alpha <= this.decay) {
           particles.splice(index, 1);
@@ -480,131 +390,68 @@
         ctx.beginPath();
         ctx.moveTo(this.coordinates[this.coordinates.length - 1][0], this.coordinates[this.coordinates.length - 1][1]);
         ctx.lineTo(this.x, this.y);
-        ctx.strokeStyle = `hsla(${this.hue}, 100%, ${this.brightness}%, ${this.alpha})`;
+        ctx.strokeStyle = 'hsla(' + this.hue + ', 100%, ' + this.brightness + '%, ' + this.alpha + ')';
         ctx.stroke();
       }
     }
 
-    // 4. Shockwave Ring (Visual Polish)
-    class Shockwave {
-      constructor(x, y, hue) {
-        this.x = x;
-        this.y = y;
-        this.hue = hue;
-        this.radius = 1;
-        this.alpha = 0.5;
-        this.expansionSpeed = 3;
-      }
-
-      update(index) {
-        this.radius += this.expansionSpeed;
-        this.alpha -= 0.02;
-        
-        if (this.alpha <= 0) {
-          shockwaves.splice(index, 1);
-        }
-      }
-
-      draw() {
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-        ctx.strokeStyle = `hsla(${this.hue}, 100%, 70%, ${this.alpha})`;
-        ctx.lineWidth = 2;
-        ctx.stroke();
-      }
-    }
-
-    /**
-     * STATE MANAGEMENT
-     */
-    const fireworks = [];
-    const particles = [];
-    const shockwaves = [];
-    const stars = [];
-
-    // Init Stars
-    for (let i = 0; i < CONFIG.starCount; i++) {
-      stars.push(new Star());
-    }
-
-    // Color Palette for Explosions
-    const palettes = [
-      [45, 50],    // Gold
-      [340, 360],  // Red/Pink
-      [180, 200],  // Cyan
-      [260, 280],  // Purple
-      [0, 0]       // White
-    ];
-
-    function createExplosion(x, y, trailHue) {
+    function createParticles(x, y) {
       AudioEngine.playBang();
+      let particleCount = 60; // Denser explosions
+      let hue = random(0, 360);
+      // Chance for Gold explosion
+      if(Math.random() > 0.7) hue = 45; 
       
-      // Pick a random color palette
-      const palette = palettes[Math.floor(Math.random() * palettes.length)];
-      const hue = palette[0] === 0 ? 0 : random(palette[0], palette[1]); 
-      
-      // Create particles
-      for (let i = 0; i < CONFIG.particleCount; i++) {
+      while(particleCount--) {
         particles.push(new Particle(x, y, hue));
       }
-
-      // Create shockwave
-      shockwaves.push(new Shockwave(x, y, hue));
     }
 
-    /**
-     * MAIN LOOP
-     */
-    let limiterTotal = 10;
+    // ==========================================
+    // 3. MAIN LOOP & CONTROL
+    // ==========================================
+    let limiterTotal = 25;
     let limiterTick = 0;
+    let autoTimerTotal = 40; // Frequency of auto-fireworks
     let autoTimerTick = 0;
-    let isMouseDown = false;
+    let mousedown = false;
     let mx, my;
 
-    function animate() {
-      requestAnimationFrame(animate);
-
-      // 1. Clear with Trail Effect
-      // We use composite operation to create the "fading trail" look
-      ctx.globalCompositeOperation = 'source-over';
-      ctx.fillStyle = 'rgba(5, 5, 10, 0.2)'; // Low opacity black for trails
+    function loop() {
+      requestAnimationFrame(loop);
+      
+      // Trails effect (using opacity to create the fading trail)
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.5)'; // Adjust 0.5 for trail length
       ctx.fillRect(0, 0, width, height);
-
-      // 2. Draw Stars (Background)
+      
       ctx.globalCompositeOperation = 'lighter';
-      stars.forEach(star => star.draw());
 
-      // 3. Draw Fireworks (Rockets)
-      for (let i = fireworks.length - 1; i >= 0; i--) {
+      // Update Fireworks
+      let i = fireworks.length;
+      while(i--) {
         fireworks[i].draw();
         fireworks[i].update(i);
       }
 
-      // 4. Draw Particles (Explosions)
-      for (let i = particles.length - 1; i >= 0; i--) {
-        particles[i].draw();
-        particles[i].update(i);
+      // Update Particles
+      let j = particles.length;
+      while(j--) {
+        particles[j].draw();
+        particles[j].update(j);
       }
 
-      // 5. Draw Shockwaves
-      for (let i = shockwaves.length - 1; i >= 0; i--) {
-        shockwaves[i].draw();
-        shockwaves[i].update(i);
-      }
-
-      // 6. Auto Launch Logic
-      if(autoTimerTick >= CONFIG.autoLaunchRate) {
-        // Launch from bottom middle to random top location
-        fireworks.push(new Firework(width / 2, height, random(width * 0.2, width * 0.8), random(0, height / 2)));
+      // Auto Launch
+      if(autoTimerTick >= autoTimerTotal) {
+        // Launch to a random spot in the top half
+        fireworks.push(new Firework(width / 2, height, random(0, width), random(0, height / 2)));
         autoTimerTick = 0;
-        // Randomize the next rate slightly
-        CONFIG.autoLaunchRate = random(30, 80); 
       } else {
         autoTimerTick++;
       }
 
-      // 7. Manual Launch Logic (Mouse/Touch)
-      if(isMouseDown) {
+      // Manual Click Launch
+      if(mousedown) {
         if(limiterTick >= limiterTotal) {
            fireworks.push(new Firework(width / 2, height, mx, my));
            limiterTick = 0;
@@ -614,28 +461,25 @@
       }
     }
 
-    /**
-     * EVENTS & INTERACTION
-     */
+    // Input Handling
     const startScreen = document.getElementById('start-screen');
     const muteBtn = document.getElementById('mute-btn');
 
-    // Start Experience
     startScreen.addEventListener('click', () => {
       AudioEngine.init();
       AudioEngine.resume();
       startScreen.classList.add('hidden');
-      animate();
+      
+      // Start Loop
+      loop();
     });
 
-    // Mute Toggle
     muteBtn.addEventListener('click', (e) => {
-      e.stopPropagation(); // Prevent firing a firework when clicking mute
+      e.stopPropagation();
       AudioEngine.isMuted = !AudioEngine.isMuted;
       muteBtn.innerText = AudioEngine.isMuted ? "SOUND: OFF" : "SOUND: ON";
     });
 
-    // Mouse Interaction
     canvas.addEventListener('mousemove', (e) => {
       mx = e.clientX;
       my = e.clientY;
@@ -643,27 +487,26 @@
 
     canvas.addEventListener('mousedown', (e) => {
       e.preventDefault();
-      isMouseDown = true;
+      mousedown = true;
       mx = e.clientX;
       my = e.clientY;
     });
 
     canvas.addEventListener('mouseup', (e) => {
       e.preventDefault();
-      isMouseDown = false;
+      mousedown = false;
     });
     
-    // Touch Interaction
+    // Touch support
     canvas.addEventListener('touchstart', (e) => {
        e.preventDefault();
-       mx = e.touches[0].clientX;
-       my = e.touches[0].clientY;
-       isMouseDown = true;
-    }, {passive: false});
-
+       mx = e.touches[0].pageX;
+       my = e.touches[0].pageY;
+       mousedown = true;
+    });
     canvas.addEventListener('touchend', (e) => {
        e.preventDefault();
-       isMouseDown = false;
+       mousedown = false;
     });
 
   </script>
