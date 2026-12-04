@@ -6,84 +6,142 @@
   <title>Happy New Year 2027</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Parisienne&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Montserrat:wght@300;500&family=Parisienne&display=swap" rel="stylesheet">
   
   <style>
-    /* --- Base Styles --- */
+    :root {
+      --gold-light: #fff3c4;
+      --gold-mid: #ffd700;
+      --gold-dark: #996515;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
     body {
       margin: 0;
-      background: #050505; /* Deep black-grey for contrast */
+      background: radial-gradient(ellipse at bottom, #0d1326 0%, #05060a 60%, #000000 100%);
       overflow: hidden;
       cursor: crosshair;
-      font-family: 'Cinzel', serif;
+      font-family: 'Montserrat', sans-serif;
+      height: 100vh;
+      width: 100vw;
     }
 
-    /* Starry Background */
-    body::before {
-      content: "";
-      position: absolute;
+    /* Twinkling Starfield */
+    .stars, .stars2 {
+      position: fixed;
       top: 0; left: 0; width: 100%; height: 100%;
-      background-image: 
-        radial-gradient(white, rgba(255,255,255,.1) 1px, transparent 1.5px),
-        radial-gradient(white, rgba(255,255,255,.1) 1px, transparent 1.5px);
-      background-size: 500px 500px, 300px 300px;
-      background-position: 0 0, 100px 150px;
-      opacity: 0.5;
-      z-index: -1;
+      pointer-events: none;
+      z-index: 0;
     }
 
-  
+    .stars {
+      background-image: 
+        radial-gradient(1.5px 1.5px at 20px 30px, #ffffff, rgba(0,0,0,0)),
+        radial-gradient(1px 1px at 90px 40px, #ffe9a6, rgba(0,0,0,0)),
+        radial-gradient(1.5px 1.5px at 160px 120px, #ffffff, rgba(0,0,0,0)),
+        radial-gradient(1px 1px at 250px 80px, #a6d8ff, rgba(0,0,0,0));
+      background-size: 300px 300px;
+      opacity: 0.6;
+      animation: twinkle 6s infinite alternate ease-in-out;
+    }
+
+    .stars2 {
+      background-image: 
+        radial-gradient(1px 1px at 50px 160px, #ffffff, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 180px 210px, rgba(255,215,0,0.8), rgba(0,0,0,0)),
+        radial-gradient(1px 1px at 290px 190px, #ffffff, rgba(0,0,0,0));
+      background-size: 400px 400px;
+      opacity: 0.4;
+      animation: twinkle 9s infinite alternate-reverse ease-in-out;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.3; }
+      100% { opacity: 0.85; }
+    }
+
+    #sky-glow {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      mix-blend-mode: screen;
+      transition: background 0.08s ease-out;
+    }
+
     canvas {
       display: block;
-      position: absolute;
+      position: fixed;
       top: 0; left: 0;
-      z-index: 1;
+      z-index: 2;
     }
 
-    /* --- Typography & UI --- */
+    /* --- Typography & Centerpiece UI --- */
     #ui-container {
-      position: absolute;
+      position: fixed;
       top: 0; left: 0; width: 100%; height: 100%;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
       z-index: 10;
-      pointer-events: none; /* Allows clicking through text */
+      pointer-events: none;
+      padding: 20px;
+      text-align: center;
     }
 
-    /* "Happy New Year" - Elegant Script */
     .script-text {
       font-family: 'Parisienne', cursive;
       color: #fff;
-      font-size: clamp(2.5rem, 6vw, 5rem); /* Responsive sizing */
-      line-height: 1.2;
-      text-shadow: 0 0 10px rgba(255,255,255,0.8), 0 0 20px rgba(255,0,222,0.4);
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      line-height: 1.1;
+      text-shadow: 
+        0 0 15px rgba(255, 255, 255, 0.7),
+        0 0 35px rgba(255, 190, 80, 0.5);
       opacity: 0;
-      transform: translateY(30px);
-      animation: fadeInUp 1.5s ease forwards;
+      transform: translateY(25px);
+      animation: fadeInUp 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    /* "2027" - Bold Gold Serif */
     .year-text {
       font-family: 'Cinzel', serif;
-      font-weight: 700;
-      font-size: clamp(4rem, 12vw, 9rem); /* Perfect middle size */
-      line-height: 1;
-      margin-top: 10px;
-      
-      /* Golden Gradient Text */
-      background: linear-gradient(to bottom, #cfc09f 22%, #634f2c 24%, #cfc09f 26%, #cfc09f 27%, #ffecb3 40%, #3a2c0f 78%); 
-      -webkit-background-clip: text; 
-      -webkit-text-fill-color: transparent; 
-      
-      /* Golden Glow */
-      filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.5));
-      
+      font-weight: 800;
+      font-size: clamp(4.5rem, 15vw, 10.5rem);
+      line-height: 0.95;
+      margin-top: 8px;
+      letter-spacing: 0.04em;
+      background: linear-gradient(
+        110deg,
+        #bf953f 0%,
+        #fcf6ba 22%,
+        #b38728 45%,
+        #fbf5b7 68%,
+        #aa771c 100%
+      );
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 8px 25px rgba(255, 200, 50, 0.35));
       opacity: 0;
-      transform: scale(0.8);
-      animation: popIn 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-      animation-delay: 1s; /* Waits for script text */
+      transform: scale(0.85);
+      animation: 
+        popIn 1.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.7s forwards,
+        goldShimmer 5s linear infinite;
+    }
+
+    .subtitle-text {
+      margin-top: 18px;
+      font-size: clamp(0.75rem, 1.8vw, 0.95rem);
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: rgba(255, 240, 200, 0.75);
+      opacity: 0;
+      animation: fadeInUp 1.5s ease 1.4s forwards;
     }
 
     @keyframes fadeInUp {
@@ -94,102 +152,247 @@
       to { opacity: 1; transform: scale(1); }
     }
 
-    /* Start Overlay */
+    @keyframes goldShimmer {
+      to { background-position: 200% center; }
+    }
+
+    /* --- Start Overlay --- */
     #start-screen {
       position: fixed;
       top: 0; left: 0; width: 100%; height: 100%;
-      background: rgba(0,0,0,0.85);
-      backdrop-filter: blur(10px);
+      background: radial-gradient(circle at center, rgba(15, 18, 30, 0.88) 0%, rgba(3, 4, 8, 0.96) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       z-index: 100;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
       cursor: pointer;
-      transition: opacity 0.6s ease;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+
+    #start-screen .pre-title {
+      font-size: 0.85rem;
+      letter-spacing: 0.4em;
+      color: #ffd700;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      opacity: 0.85;
     }
 
     #start-screen h1 {
-        color: white;
-        font-weight: 400;
-        margin-bottom: 20px;
-        text-shadow: 0 0 10px white;
+      font-family: 'Cinzel', serif;
+      color: #ffffff;
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      font-weight: 600;
+      margin: 0 0 32px 0;
+      letter-spacing: 0.08em;
+      text-shadow: 0 0 25px rgba(255, 215, 0, 0.4);
     }
 
     .start-btn {
-      padding: 15px 40px;
-      border: 1px solid rgba(255, 215, 0, 0.5);
+      padding: 16px 44px;
+      border: 1px solid rgba(255, 215, 0, 0.6);
       border-radius: 50px;
-      color: #ffd700;
-      font-size: 1.2rem;
+      color: #fff3c4;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 500;
+      font-size: 0.95rem;
       text-transform: uppercase;
-      letter-spacing: 3px;
-      background: rgba(255, 215, 0, 0.05);
-      box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
-      animation: pulseGold 2s infinite;
+      letter-spacing: 0.25em;
+      background: linear-gradient(135deg, rgba(255, 215, 0, 0.15), rgba(255, 140, 0, 0.05));
+      box-shadow: 0 0 30px rgba(255, 215, 0, 0.25), inset 0 0 15px rgba(255, 215, 0, 0.15);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      animation: pulseGold 2.2s infinite;
+    }
+
+    #start-screen:hover .start-btn {
+      transform: scale(1.05);
+      box-shadow: 0 0 40px rgba(255, 215, 0, 0.45), inset 0 0 20px rgba(255, 215, 0, 0.25);
     }
 
     @keyframes pulseGold {
-      0% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.4); }
-      70% { box-shadow: 0 0 0 15px rgba(255, 215, 0, 0); }
+      0% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.45); }
+      70% { box-shadow: 0 0 0 18px rgba(255, 215, 0, 0); }
       100% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0); }
     }
 
     .hidden {
-      opacity: 0;
-      pointer-events: none;
+      opacity: 0 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
     }
 
-    /* Controls */
-    #mute-btn {
-      position: absolute;
-      bottom: 25px;
-      right: 25px;
+    /* --- Glassmorphic Bottom Control Dock --- */
+    #controls-dock {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
       z-index: 20;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      color: #aaa;
-      padding: 8px 15px;
-      border-radius: 20px;
-      cursor: pointer;
-      font-size: 0.8rem;
-      transition: color 0.3s;
+      display: flex;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 40px;
+      background: rgba(15, 18, 28, 0.55);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
       pointer-events: auto;
     }
-    #mute-btn:hover { color: #fff; background: rgba(255,255,255,0.2); }
+
+    .ctrl-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: rgba(255, 255, 255, 0.85);
+      padding: 8px 16px;
+      border-radius: 25px;
+      cursor: pointer;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .ctrl-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .ctrl-btn.active {
+      background: rgba(255, 215, 0, 0.2);
+      border-color: rgba(255, 215, 0, 0.55);
+      color: #ffd700;
+      box-shadow: 0 0 15px rgba(255, 215, 0, 0.2);
+    }
+
+    #hint-toast {
+      position: fixed;
+      top: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 15;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.55);
+      pointer-events: none;
+      transition: opacity 1s ease;
+    }
   </style>
 </head>
 <body>
 
-  <!-- Start Overlay -->
+  <div class="stars"></div>
+  <div class="stars2"></div>
+  <div id="sky-glow"></div>
+
   <div id="start-screen">
-    <h1>Ready for 2027?</h1>
-    <div class="start-btn">Tap to Celebrate</div>
+    <div class="pre-title">The Countdown Ends</div>
+    <h1>Welcome to 2027</h1>
+    <div class="start-btn">Ignite the Sky</div>
   </div>
 
-  <!-- Main Text UI -->
+  <div id="hint-toast">Tap or drag anywhere to launch fireworks</div>
+
   <div id="ui-container">
     <div class="script-text">Happy New Year</div>
     <div class="year-text">2027</div>
+    <div class="subtitle-text">May your year shine bright</div>
   </div>
 
-  <!-- Canvas -->
   <canvas id="canvas"></canvas>
 
-  <!-- Mute Toggle -->
-  <button id="mute-btn">SOUND: ON</button>
+  <div id="controls-dock">
+    <button id="finale-btn" class="ctrl-btn">Grand Finale</button>
+    <button id="auto-btn" class="ctrl-btn active">Auto: On</button>
+    <button id="mute-btn" class="ctrl-btn active">Sound: On</button>
+  </div>
 
   <script>
     // ==========================================
-    // 1. ADVANCED AUDIO ENGINE (Web Audio API)
+    // 1. CINEMA-GRADE SPATIAL AUDIO ENGINE
     // ==========================================
     const AudioEngine = {
       ctx: null,
+      masterGain: null,
+      compressor: null,
+      reverbNode: null,
+      reverbGain: null,
+      whiteNoiseBuffer: null,
+      brownNoiseBuffer: null,
       isMuted: false,
 
       init() {
-        window.AudioContext = window.AudioContext || window.webkitAudioContext;
-        this.ctx = new AudioContext();
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        this.ctx = new AudioCtx();
+
+        // Master Gain
+        this.masterGain = this.ctx.createGain();
+        this.masterGain.gain.value = 0.9;
+
+        // Compressor to keep grand finale booms punchy without clipping
+        this.compressor = this.ctx.createDynamicsCompressor();
+        this.compressor.threshold.setValueAtTime(-14, this.ctx.currentTime);
+        this.compressor.knee.setValueAtTime(18, this.ctx.currentTime);
+        this.compressor.ratio.setValueAtTime(6, this.ctx.currentTime);
+        this.compressor.attack.setValueAtTime(0.003, this.ctx.currentTime);
+        this.compressor.release.setValueAtTime(0.25, this.ctx.currentTime);
+
+        this.compressor.connect(this.masterGain);
+        this.masterGain.connect(this.ctx.destination);
+
+        // Outdoor Sky Reverb (Convolver with synthetic canyon/sky impulse)
+        this.reverbNode = this.ctx.createConvolver();
+        this.reverbNode.buffer = this._createOutdoorImpulse(2.4, 2.8);
+        this.reverbGain = this.ctx.createGain();
+        this.reverbGain.gain.value = 0.42;
+
+        this.reverbNode.connect(this.reverbGain);
+        this.reverbGain.connect(this.compressor);
+
+        // Pre-generate White & Brown Noise Buffers
+        this._buildNoiseBuffers();
+      },
+
+      _createOutdoorImpulse(duration, decay) {
+        const rate = this.ctx.sampleRate;
+        const length = rate * duration;
+        const impulse = this.ctx.createBuffer(2, length, rate);
+        for (let channel = 0; channel < 2; channel++) {
+          const data = impulse.getChannelData(channel);
+          for (let i = 0; i < length; i++) {
+            // Smooth exponential decay with slight low-end air absorption
+            const env = Math.pow(1 - i / length, decay);
+            data[i] = (Math.random() * 2 - 1) * env;
+          }
+        }
+        return impulse;
+      },
+
+      _buildNoiseBuffers() {
+        const size = this.ctx.sampleRate * 2;
+        this.whiteNoiseBuffer = this.ctx.createBuffer(1, size, this.ctx.sampleRate);
+        this.brownNoiseBuffer = this.ctx.createBuffer(1, size, this.ctx.sampleRate);
+
+        const white = this.whiteNoiseBuffer.getChannelData(0);
+        const brown = this.brownNoiseBuffer.getChannelData(0);
+        let lastOut = 0;
+
+        for (let i = 0; i < size; i++) {
+          const w = Math.random() * 2 - 1;
+          white[i] = w;
+          // Brown noise integration for deep thunderous rumbles
+          brown[i] = (lastOut + (0.04 * w)) / 1.04;
+          lastOut = brown[i];
+          brown[i] *= 2.8;
+        }
       },
 
       resume() {
@@ -198,92 +401,233 @@
         }
       },
 
-      // Whistle Sound (Going up)
-      playLaunch() {
-        if (this.isMuted || !this.ctx) return;
-        const t = this.ctx.currentTime;
-        
-        const osc = this.ctx.createOscillator();
-        const gain = this.ctx.createGain();
-        
-        osc.connect(gain);
-        gain.connect(this.ctx.destination);
-
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(300, t);
-        osc.frequency.exponentialRampToValueAtTime(1000, t + 0.5);
-
-        gain.gain.setValueAtTime(0.05, t);
-        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.5);
-
-        osc.start(t);
-        osc.stop(t + 0.5);
+      // Calculate stereo pan (-0.85 to +0.85) from screen X position
+      _getPan(x) {
+        if (!width) return 0;
+        return Math.max(-0.85, Math.min(0.85, ((x / width) * 2 - 1) * 0.85));
       },
 
-      // Explosion Sound (Thud + Crackle)
-      playBang() {
+      // Launch sound: Mortar Thump + Propulsion Whoosh + Optional Screamer Whistle
+      playLaunch(x, isScreamer = false) {
         if (this.isMuted || !this.ctx) return;
         const t = this.ctx.currentTime;
-        
-        // 1. The "Thump" (Low Frequency)
-        const osc = this.ctx.createOscillator();
-        const oscGain = this.ctx.createGain();
-        osc.connect(oscGain);
-        oscGain.connect(this.ctx.destination);
+        const duration = 0.65 + Math.random() * 0.25;
 
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(150, t);
-        osc.frequency.exponentialRampToValueAtTime(0.01, t + 0.5);
+        const panner = this.ctx.createStereoPanner();
+        panner.pan.setValueAtTime(this._getPan(x), t);
+        panner.connect(this.compressor);
 
-        oscGain.gain.setValueAtTime(0.2, t);
-        oscGain.gain.exponentialRampToValueAtTime(0.001, t + 0.4);
+        // 1. Mortar Tube "Thump" (Initial ignition pop)
+        const thumpOsc = this.ctx.createOscillator();
+        const thumpGain = this.ctx.createGain();
+        thumpOsc.type = 'sine';
+        thumpOsc.frequency.setValueAtTime(160, t);
+        thumpOsc.frequency.exponentialRampToValueAtTime(45, t + 0.12);
 
-        osc.start(t);
-        osc.stop(t + 0.5);
+        thumpGain.gain.setValueAtTime(0.18, t);
+        thumpGain.gain.exponentialRampToValueAtTime(0.001, t + 0.13);
 
-        // 2. The "Crackle" (Noise)
-        const bufferSize = this.ctx.sampleRate * 0.5; // 0.5 seconds
-        const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
-        const data = buffer.getChannelData(0);
-        for (let i = 0; i < bufferSize; i++) {
-          data[i] = Math.random() * 2 - 1;
+        thumpOsc.connect(thumpGain);
+        thumpGain.connect(panner);
+        thumpOsc.start(t);
+        thumpOsc.stop(t + 0.14);
+
+        // 2. Rocket Thrust Whoosh
+        const whoosh = this.ctx.createBufferSource();
+        whoosh.buffer = this.whiteNoiseBuffer;
+
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.Q.value = 2.8;
+        filter.frequency.setValueAtTime(350, t);
+        filter.frequency.exponentialRampToValueAtTime(1600, t + duration);
+
+        const gain = this.ctx.createGain();
+        gain.gain.setValueAtTime(0.01, t);
+        gain.gain.linearRampToValueAtTime(0.07, t + duration * 0.25);
+        gain.gain.exponentialRampToValueAtTime(0.0008, t + duration);
+
+        whoosh.connect(filter);
+        filter.connect(gain);
+        gain.connect(panner);
+        whoosh.start(t);
+        whoosh.stop(t + duration);
+
+        // 3. Screamer Whistle (FM modulated shriek)
+        if (isScreamer) {
+          const osc = this.ctx.createOscillator();
+          const lfo = this.ctx.createOscillator();
+          const lfoGain = this.ctx.createGain();
+          const oscGain = this.ctx.createGain();
+
+          osc.type = 'sine';
+          const baseFreq = 750 + Math.random() * 250;
+          osc.frequency.setValueAtTime(baseFreq, t);
+          osc.frequency.exponentialRampToValueAtTime(baseFreq * 2.6, t + duration);
+
+          // Warble modulation
+          lfo.frequency.value = 28;
+          lfoGain.gain.value = 45;
+          lfo.connect(lfoGain);
+          lfoGain.connect(osc.frequency);
+
+          oscGain.gain.setValueAtTime(0.001, t);
+          oscGain.gain.linearRampToValueAtTime(0.045, t + 0.15);
+          oscGain.gain.exponentialRampToValueAtTime(0.0001, t + duration);
+
+          osc.connect(oscGain);
+          oscGain.connect(panner);
+          oscGain.connect(this.reverbNode);
+
+          osc.start(t);
+          lfo.start(t);
+          osc.stop(t + duration);
+          lfo.stop(t + duration);
         }
+      },
 
-        const noise = this.ctx.createBufferSource();
-        noise.buffer = buffer;
-        
-        const noiseFilter = this.ctx.createBiquadFilter();
-        noiseFilter.type = 'lowpass';
-        noiseFilter.frequency.value = 800;
+      // Multi-layered Fireboom Explosion
+      playFireboom(x, y, shellType = 'chrysanthemum', isBig = false) {
+        if (this.isMuted || !this.ctx) return;
+        const t = this.ctx.currentTime;
+        const power = isBig ? 1.35 : 1.0;
 
-        const noiseGain = this.ctx.createGain();
-        
-        noise.connect(noiseFilter);
-        noiseFilter.connect(noiseGain);
-        noiseGain.connect(this.ctx.destination);
+        // Higher altitude = slightly softer high frequencies (air absorption)
+        const altitudeFactor = height ? Math.max(0.4, Math.min(1, y / height)) : 0.5;
+        const airCutoff = 1100 + (1 - altitudeFactor) * 900;
 
-        noiseGain.gain.setValueAtTime(0.1, t);
-        noiseGain.gain.exponentialRampToValueAtTime(0.001, t + 0.3);
+        const panner = this.ctx.createStereoPanner();
+        panner.pan.setValueAtTime(this._getPan(x), t);
+        panner.connect(this.compressor);
+        panner.connect(this.reverbNode);
 
-        noise.start(t);
+        // LAYER 1: Sub-Bass Chest Punch (Sine sweep)
+        const sub = this.ctx.createOscillator();
+        const subGain = this.ctx.createGain();
+        sub.type = 'sine';
+        sub.frequency.setValueAtTime(isBig ? 95 : 115, t);
+        sub.frequency.exponentialRampToValueAtTime(22, t + 0.75);
+
+        subGain.gain.setValueAtTime(0.55 * power, t);
+        subGain.gain.exponentialRampToValueAtTime(0.001, t + 0.8);
+
+        sub.connect(subGain);
+        subGain.connect(panner);
+        sub.start(t);
+        sub.stop(t + 0.85);
+
+        // LAYER 2: Deep Cannon Boom Body (Brown Noise)
+        const boom = this.ctx.createBufferSource();
+        boom.buffer = this.brownNoiseBuffer;
+
+        const boomFilter = this.ctx.createBiquadFilter();
+        boomFilter.type = 'lowpass';
+        boomFilter.frequency.setValueAtTime(airCutoff, t);
+        boomFilter.frequency.exponentialRampToValueAtTime(90, t + 1.1);
+
+        const boomGain = this.ctx.createGain();
+        boomGain.gain.setValueAtTime(0.5 * power, t);
+        boomGain.gain.exponentialRampToValueAtTime(0.001, t + 1.15);
+
+        boom.connect(boomFilter);
+        boomFilter.connect(boomGain);
+        boomGain.connect(panner);
+        boom.start(t);
+        boom.stop(t + 1.2);
+
+        // LAYER 3: Sharp Initial Crack (White Noise transient)
+        const snap = this.ctx.createBufferSource();
+        snap.buffer = this.whiteNoiseBuffer;
+
+        const snapFilter = this.ctx.createBiquadFilter();
+        snapFilter.type = 'bandpass';
+        snapFilter.frequency.value = 1800;
+        snapFilter.Q.value = 0.8;
+
+        const snapGain = this.ctx.createGain();
+        snapGain.gain.setValueAtTime(0.28 * power, t);
+        snapGain.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
+
+        snap.connect(snapFilter);
+        snapFilter.connect(snapGain);
+        snapGain.connect(panner);
+        snap.start(t);
+        snap.stop(t + 0.15);
+
+        // LAYER 4: Shell-Specific Secondary Effects
+        if (shellType === 'willow') {
+          // Shimmering Golden Hiss Tail
+          const shimmer = this.ctx.createBufferSource();
+          shimmer.buffer = this.whiteNoiseBuffer;
+
+          const shimmerFilter = this.ctx.createBiquadFilter();
+          shimmerFilter.type = 'bandpass';
+          shimmerFilter.frequency.setValueAtTime(3200, t + 0.1);
+          shimmerFilter.frequency.exponentialRampToValueAtTime(1400, t + 1.6);
+          shimmerFilter.Q.value = 2.0;
+
+          const shimmerGain = this.ctx.createGain();
+          shimmerGain.gain.setValueAtTime(0.001, t);
+          shimmerGain.gain.linearRampToValueAtTime(0.09 * power, t + 0.2);
+          shimmerGain.gain.exponentialRampToValueAtTime(0.0005, t + 1.65);
+
+          shimmer.connect(shimmerFilter);
+          shimmerFilter.connect(shimmerGain);
+          shimmerGain.connect(panner);
+          shimmer.start(t);
+          shimmer.stop(t + 1.7);
+        } else {
+          // Delayed Popcorn Crackle Swarm (Chrysanthemum, Glitter, Ring)
+          const popCount = shellType === 'glitter' ? 22 : (isBig ? 18 : 11);
+          for (let i = 0; i < popCount; i++) {
+            const delay = 0.12 + Math.random() * 0.65;
+            const popTime = t + delay;
+
+            const popNoise = this.ctx.createBufferSource();
+            popNoise.buffer = this.whiteNoiseBuffer;
+
+            const popFilter = this.ctx.createBiquadFilter();
+            popFilter.type = 'highpass';
+            popFilter.frequency.value = 2400 + Math.random() * 2200;
+
+            const popGain = this.ctx.createGain();
+            const vol = (0.06 + Math.random() * 0.08) * power;
+            popGain.gain.setValueAtTime(vol, popTime);
+            popGain.gain.exponentialRampToValueAtTime(0.0008, popTime + 0.045);
+
+            // Slight stereo spread for each spark
+            const sparkPan = this.ctx.createStereoPanner();
+            sparkPan.pan.setValueAtTime(
+              Math.max(-0.95, Math.min(0.95, this._getPan(x) + (Math.random() * 0.5 - 0.25))),
+              popTime
+            );
+
+            popNoise.connect(popFilter);
+            popFilter.connect(popGain);
+            popGain.connect(sparkPan);
+            sparkPan.connect(this.compressor);
+
+            popNoise.start(popTime);
+            popNoise.stop(popTime + 0.05);
+          }
+        }
       }
     };
 
     // ==========================================
-    // 2. FIREWORKS PHYSICS ENGINE
+    // 2. FIREBOOM & LIGHTING PHYSICS ENGINE
     // ==========================================
     const canvas = document.getElementById('canvas');
     const ctx = canvas.getContext('2d');
-    
+    const skyGlow = document.getElementById('sky-glow');
+
     let width, height;
     let fireworks = [];
     let particles = [];
+    let shockwaves = [];
+    let flashes = [];
 
-    // Utility
     const random = (min, max) => Math.random() * (max - min) + min;
-    const colors = [
-      '#ff0044', '#00ffcc', '#ffdd00', '#ff00ff', '#0099ff', '#ffffff'
-    ];
 
     function resize() {
       width = canvas.width = window.innerWidth;
@@ -292,49 +636,102 @@
     window.addEventListener('resize', resize);
     resize();
 
+    function triggerSkyIllumination(x, y, hue) {
+      const xPct = (x / width) * 100;
+      const yPct = (y / height) * 100;
+      skyGlow.style.background = `radial-gradient(circle at ${xPct}% ${yPct}%, hsla(${hue}, 100%, 60%, 0.24) 0%, transparent 55%)`;
+      clearTimeout(skyGlow._timer);
+      skyGlow._timer = setTimeout(() => {
+        skyGlow.style.background = 'transparent';
+      }, 110);
+    }
+
+    class Flash {
+      constructor(x, y, hue) {
+        this.x = x;
+        this.y = y;
+        this.hue = hue;
+        this.radius = 5;
+        this.maxRadius = random(90, 150);
+        this.alpha = 0.9;
+      }
+      update(index) {
+        this.radius += (this.maxRadius - this.radius) * 0.25;
+        this.alpha -= 0.09;
+        if (this.alpha <= 0) flashes.splice(index, 1);
+      }
+      draw() {
+        const grad = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, this.radius);
+        grad.addColorStop(0, `hsla(${this.hue}, 100%, 95%, ${this.alpha})`);
+        grad.addColorStop(0.4, `hsla(${this.hue}, 100%, 60%, ${this.alpha * 0.5})`);
+        grad.addColorStop(1, `hsla(${this.hue}, 100%, 50%, 0)`);
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    class Shockwave {
+      constructor(x, y, hue) {
+        this.x = x;
+        this.y = y;
+        this.hue = hue;
+        this.radius = 8;
+        this.speed = random(4, 7);
+        this.alpha = 0.65;
+      }
+      update(index) {
+        this.radius += this.speed;
+        this.speed *= 0.94;
+        this.alpha -= 0.025;
+        if (this.alpha <= 0) shockwaves.splice(index, 1);
+      }
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.strokeStyle = `hsla(${this.hue}, 100%, 75%, ${this.alpha})`;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+    }
+
     class Firework {
-      constructor(sx, sy, tx, ty) {
+      constructor(sx, sy, tx, ty, isBig = false) {
         this.x = sx;
         this.y = sy;
         this.sx = sx;
         this.sy = sy;
         this.tx = tx;
         this.ty = ty;
-        this.distanceToTarget = Math.sqrt(Math.pow(tx - sx, 2) + Math.pow(ty - sy, 2));
+        this.isBig = isBig;
+        this.isScreamer = !isBig && Math.random() > 0.72;
+        this.distanceToTarget = Math.hypot(tx - sx, ty - sy);
         this.distanceTraveled = 0;
-        this.coordinates = [];
-        this.coordinateCount = 3;
-        
-        while(this.coordinateCount--) {
-          this.coordinates.push([this.x, this.y]);
-        }
-        
+        this.coordinates = Array.from({ length: 4 }, () => [this.x, this.y]);
+
         this.angle = Math.atan2(ty - sy, tx - sx);
-        this.speed = 2;
-        this.acceleration = 1.05;
-        this.brightness = random(50, 70);
-        this.targetRadius = 1;
-        
-        AudioEngine.playLaunch();
+        this.speed = isBig ? 3.2 : 2.6;
+        this.acceleration = 1.045;
+        this.hue = this.isScreamer ? 195 : random(35, 52);
+
+        AudioEngine.playLaunch(sx, this.isScreamer);
       }
 
       update(index) {
         this.coordinates.pop();
         this.coordinates.unshift([this.x, this.y]);
 
-        if (this.targetRadius < 8) this.targetRadius += 0.3;
-        else this.targetRadius = 1;
-
         this.speed *= this.acceleration;
-        
-        const vx = Math.cos(this.angle) * this.speed;
-        const vy = Math.sin(this.angle) * this.speed;
-        
-        this.distanceTraveled = Math.sqrt(Math.pow(this.sx - this.x, 2) + Math.pow(this.sy - this.y, 2));
+        // Screamers wiggle slightly in flight
+        const wobble = this.isScreamer ? Math.sin(this.distanceTraveled * 0.08) * 1.4 : 0;
+        const vx = Math.cos(this.angle) * this.speed - Math.sin(this.angle) * wobble;
+        const vy = Math.sin(this.angle) * this.speed + Math.cos(this.angle) * wobble;
+
+        this.distanceTraveled = Math.hypot(this.x - this.sx, this.y - this.sy);
 
         if (this.distanceTraveled >= this.distanceToTarget) {
-          // Reached target -> Explode
-          createParticles(this.tx, this.ty);
+          detonateFireboom(this.tx, this.ty, this.isBig);
           fireworks.splice(index, 1);
         } else {
           this.x += vx;
@@ -346,39 +743,45 @@
         ctx.beginPath();
         ctx.moveTo(this.coordinates[this.coordinates.length - 1][0], this.coordinates[this.coordinates.length - 1][1]);
         ctx.lineTo(this.x, this.y);
-        ctx.strokeStyle = 'hsl(' + random(30, 50) + ', 100%, ' + this.brightness + '%)'; // Gold-ish trail
+        ctx.lineWidth = this.isBig ? 3 : 2;
+        ctx.strokeStyle = `hsl(${this.hue}, 100%, 75%)`;
         ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.isBig ? 2.8 : 2, 0, Math.PI * 2);
+        ctx.fillStyle = '#fff';
+        ctx.fill();
       }
     }
 
     class Particle {
-      constructor(x, y, hue) {
+      constructor(x, y, hue, type = 'chrysanthemum', customAngle = null, customSpeed = null) {
         this.x = x;
         this.y = y;
-        this.coordinates = [];
-        this.coordinateCount = 5;
-        while(this.coordinateCount--) {
-          this.coordinates.push([this.x, this.y]);
-        }
+        this.type = type;
+        const trailLen = type === 'willow' ? 9 : 5;
+        this.coordinates = Array.from({ length: trailLen }, () => [this.x, this.y]);
+
+        this.angle = customAngle !== null ? customAngle : random(0, Math.PI * 2);
+        this.speed = customSpeed !== null ? customSpeed : random(1.5, 13);
         
-        this.angle = random(0, Math.PI * 2);
-        this.speed = random(1, 12); // Faster initial burst
-        this.friction = 0.95; // Air resistance
-        this.gravity = 1;     // Gravity pull
+        this.friction = type === 'willow' ? 0.92 : 0.95;
+        this.gravity = type === 'willow' ? 0.14 : 0.22;
         
-        this.hue = random(hue - 20, hue + 20);
-        this.brightness = random(50, 80);
+        this.hue = hue + random(-18, 18);
+        this.brightness = random(55, 85);
         this.alpha = 1;
-        this.decay = random(0.015, 0.03); // How fast it fades
+        this.decay = type === 'willow' ? random(0.008, 0.015) : random(0.014, 0.026);
+        this.flicker = type === 'glitter' || Math.random() > 0.7;
       }
 
       update(index) {
         this.coordinates.pop();
         this.coordinates.unshift([this.x, this.y]);
-        
+
         this.speed *= this.friction;
         this.x += Math.cos(this.angle) * this.speed;
-        this.y += Math.sin(this.angle) * this.speed + this.gravity; // Apply Gravity
+        this.y += Math.sin(this.angle) * this.speed + this.gravity;
         this.alpha -= this.decay;
 
         if (this.alpha <= this.decay) {
@@ -387,128 +790,218 @@
       }
 
       draw() {
+        const displayAlpha = this.flicker && Math.random() > 0.55 ? this.alpha * 0.35 : this.alpha;
         ctx.beginPath();
         ctx.moveTo(this.coordinates[this.coordinates.length - 1][0], this.coordinates[this.coordinates.length - 1][1]);
         ctx.lineTo(this.x, this.y);
-        ctx.strokeStyle = 'hsla(' + this.hue + ', 100%, ' + this.brightness + '%, ' + this.alpha + ')';
+        ctx.lineWidth = this.type === 'willow' ? 1.6 : 2.2;
+        ctx.strokeStyle = `hsla(${this.hue}, 100%, ${this.brightness}%, ${displayAlpha})`;
         ctx.stroke();
       }
     }
 
-    function createParticles(x, y) {
-      AudioEngine.playBang();
-      let particleCount = 60; // Denser explosions
-      let hue = random(0, 360);
-      // Chance for Gold explosion
-      if(Math.random() > 0.7) hue = 45; 
-      
-      while(particleCount--) {
-        particles.push(new Particle(x, y, hue));
-      }
-    }
+    function detonateFireboom(x, y, isBig = false) {
+      const palettes = [45, 48, 345, 195, 285, 150, 15];
+      const hue = palettes[Math.floor(Math.random() * palettes.length)];
 
-    // ==========================================
-    // 3. MAIN LOOP & CONTROL
-    // ==========================================
-    let limiterTotal = 25;
-    let limiterTick = 0;
-    let autoTimerTotal = 40; // Frequency of auto-fireworks
-    let autoTimerTick = 0;
-    let mousedown = false;
-    let mx, my;
+      const shellTypes = ['chrysanthemum', 'willow', 'ring', 'glitter'];
+      const type = isBig ? 'willow' : shellTypes[Math.floor(Math.random() * shellTypes.length)];
+      const count = isBig ? 120 : 75;
 
-    function loop() {
-      requestAnimationFrame(loop);
-      
-      // Trails effect (using opacity to create the fading trail)
-      ctx.globalCompositeOperation = 'destination-out';
-      ctx.fillStyle = 'rgba(0, 0, 0, 0.5)'; // Adjust 0.5 for trail length
-      ctx.fillRect(0, 0, width, height);
-      
-      ctx.globalCompositeOperation = 'lighter';
+      // Trigger synchronized spatial sound
+      AudioEngine.playFireboom(x, y, type, isBig);
 
-      // Update Fireworks
-      let i = fireworks.length;
-      while(i--) {
-        fireworks[i].draw();
-        fireworks[i].update(i);
-      }
+      // Visual lighting & shockwave
+      triggerSkyIllumination(x, y, hue);
+      flashes.push(new Flash(x, y, hue));
+      shockwaves.push(new Shockwave(x, y, hue));
 
-      // Update Particles
-      let j = particles.length;
-      while(j--) {
-        particles[j].draw();
-        particles[j].update(j);
-      }
-
-      // Auto Launch
-      if(autoTimerTick >= autoTimerTotal) {
-        // Launch to a random spot in the top half
-        fireworks.push(new Firework(width / 2, height, random(0, width), random(0, height / 2)));
-        autoTimerTick = 0;
+      if (type === 'ring') {
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count;
+          const speed = random(7.5, 8.8);
+          particles.push(new Particle(x, y, hue, 'glitter', angle, speed));
+        }
+        for (let i = 0; i < 25; i++) {
+          particles.push(new Particle(x, y, (hue + 40) % 360, 'chrysanthemum', null, random(1, 4)));
+        }
       } else {
-        autoTimerTick++;
-      }
-
-      // Manual Click Launch
-      if(mousedown) {
-        if(limiterTick >= limiterTotal) {
-           fireworks.push(new Firework(width / 2, height, mx, my));
-           limiterTick = 0;
-        } else {
-           limiterTick++;
+        for (let i = 0; i < count; i++) {
+          particles.push(new Particle(x, y, type === 'willow' ? 45 : hue, type));
         }
       }
     }
 
-    // Input Handling
+    // ==========================================
+    // 3. MAIN ANIMATION LOOP & INTERACTION
+    // ==========================================
+    let autoPlay = true;
+    let finaleActive = false;
+    let autoTimerTick = 0;
+    let autoTimerTotal = 45;
+    let dragLimiter = 0;
+    let isPointerDown = false;
+    let px = 0, py = 0;
+
+    function launchRandomFirework(isBig = false) {
+      const startX = random(width * 0.15, width * 0.85);
+      const targetX = random(width * 0.12, width * 0.88);
+      const targetY = random(height * 0.12, height * 0.52);
+      fireworks.push(new Firework(startX, height, targetX, targetY, isBig));
+    }
+
+    function triggerGrandFinale() {
+      if (finaleActive) return;
+      finaleActive = true;
+      const btn = document.getElementById('finale-btn');
+      btn.classList.add('active');
+      btn.innerText = 'Launching...';
+
+      let bursts = 0;
+      const interval = setInterval(() => {
+        launchRandomFirework(bursts % 3 === 0);
+        if (bursts % 2 === 0) launchRandomFirework(false);
+        bursts++;
+        if (bursts >= 14) {
+          clearInterval(interval);
+          setTimeout(() => {
+            finaleActive = false;
+            btn.classList.remove('active');
+            btn.innerText = 'Grand Finale';
+          }, 1500);
+        }
+      }, 180);
+    }
+
+    function loop() {
+      requestAnimationFrame(loop);
+
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.28)';
+      ctx.fillRect(0, 0, width, height);
+
+      ctx.globalCompositeOperation = 'lighter';
+
+      for (let i = flashes.length - 1; i >= 0; i--) {
+        flashes[i].draw();
+        flashes[i].update(i);
+      }
+
+      for (let i = shockwaves.length - 1; i >= 0; i--) {
+        shockwaves[i].draw();
+        shockwaves[i].update(i);
+      }
+
+      for (let i = fireworks.length - 1; i >= 0; i--) {
+        fireworks[i].draw();
+        fireworks[i].update(i);
+      }
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        particles[i].draw();
+        particles[i].update(i);
+      }
+
+      if (autoPlay && !finaleActive) {
+        if (autoTimerTick >= autoTimerTotal) {
+          launchRandomFirework(Math.random() > 0.78);
+          autoTimerTick = 0;
+          autoTimerTotal = Math.floor(random(32, 65));
+        } else {
+          autoTimerTick++;
+        }
+      }
+
+      if (isPointerDown) {
+        if (dragLimiter >= 10) {
+          const startX = px + random(-80, 80);
+          fireworks.push(new Firework(startX, height, px, py, false));
+          dragLimiter = 0;
+        } else {
+          dragLimiter++;
+        }
+      }
+    }
+
+    // --- Event Listeners ---
     const startScreen = document.getElementById('start-screen');
     const muteBtn = document.getElementById('mute-btn');
+    const autoBtn = document.getElementById('auto-btn');
+    const finaleBtn = document.getElementById('finale-btn');
+    const hintToast = document.getElementById('hint-toast');
 
     startScreen.addEventListener('click', () => {
       AudioEngine.init();
       AudioEngine.resume();
       startScreen.classList.add('hidden');
-      
-      // Start Loop
       loop();
+
+      setTimeout(() => launchRandomFirework(true), 200);
+      setTimeout(() => launchRandomFirework(false), 550);
+      setTimeout(() => launchRandomFirework(true), 900);
+
+      setTimeout(() => {
+        hintToast.style.opacity = '0';
+      }, 6000);
     });
 
     muteBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       AudioEngine.isMuted = !AudioEngine.isMuted;
-      muteBtn.innerText = AudioEngine.isMuted ? "SOUND: OFF" : "SOUND: ON";
+      muteBtn.innerText = AudioEngine.isMuted ? 'Sound: Off' : 'Sound: On';
+      muteBtn.classList.toggle('active', !AudioEngine.isMuted);
+    });
+
+    autoBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      autoPlay = !autoPlay;
+      autoBtn.innerText = autoPlay ? 'Auto: On' : 'Auto: Off';
+      autoBtn.classList.toggle('active', autoPlay);
+    });
+
+    finaleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      triggerGrandFinale();
+    });
+
+    function handlePointerStart(x, y) {
+      px = x;
+      py = y;
+      isPointerDown = true;
+      dragLimiter = 0;
+      const startX = Math.min(Math.max(x + random(-100, 100), 40), width - 40);
+      fireworks.push(new Firework(startX, height, x, y, Math.random() > 0.75));
+    }
+
+    canvas.addEventListener('mousedown', (e) => {
+      handlePointerStart(e.clientX, e.clientY);
     });
 
     canvas.addEventListener('mousemove', (e) => {
-      mx = e.clientX;
-      my = e.clientY;
+      px = e.clientX;
+      py = e.clientY;
     });
 
-    canvas.addEventListener('mousedown', (e) => {
-      e.preventDefault();
-      mousedown = true;
-      mx = e.clientX;
-      my = e.clientY;
+    window.addEventListener('mouseup', () => {
+      isPointerDown = false;
     });
 
-    canvas.addEventListener('mouseup', (e) => {
-      e.preventDefault();
-      mousedown = false;
-    });
-    
-    // Touch support
     canvas.addEventListener('touchstart', (e) => {
-       e.preventDefault();
-       mx = e.touches[0].pageX;
-       my = e.touches[0].pageY;
-       mousedown = true;
-    });
-    canvas.addEventListener('touchend', (e) => {
-       e.preventDefault();
-       mousedown = false;
-    });
+      e.preventDefault();
+      const touch = e.touches[0];
+      handlePointerStart(touch.clientX, touch.clientY);
+    }, { passive: false });
 
+    canvas.addEventListener('touchmove', (e) => {
+      e.preventDefault();
+      const touch = e.touches[0];
+      px = touch.clientX;
+      py = touch.clientY;
+    }, { passive: false });
+
+    window.addEventListener('touchend', () => {
+      isPointerDown = false;
+    });
   </script>
 </body>
 </html>
